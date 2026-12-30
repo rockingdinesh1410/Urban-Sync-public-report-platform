@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="Animated Typing Tagline">
+  <defs>
+    <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#801818" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#F4B042" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#165B33" stop-opacity="0.15"/>
+    </linearGradient>
+    <style>
+      .line-1 { animation: show1 12s infinite; }
+      .line-2 { animation: show2 12s infinite; }
+      .line-3 { animation: show3 12s infinite; }
+      @keyframes show1 {
+        0%, 28% { opacity: 1; }
+        32%, 100% { opacity: 0; }
+      }
+      @keyframes show2 {
+        0%, 33% { opacity: 0; }
+        36%, 62% { opacity: 1; }
+        66%, 100% { opacity: 0; }
+      }
+      @keyframes show3 {
+        0%, 66% { opacity: 0; }
+        70%, 96% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      .cursor {
+        animation: blink 0.85s step-end infinite;
+      }
+      @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+      .beam {
+        animation: sweepBeam 3.8s ease-in-out infinite;
+      }
+      @keyframes sweepBeam {
+        0% { transform: translateX(-220px); }
+        100% { transform: translateX(1220px); }
+      }
+    </style>
+    <clipPath id="typeClip">
+      <rect x="40" y="0" width="1120" height="54" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect x="40" y="4" width="1120" height="46" rx="12" fill="#0F172A" stroke="#F4B042" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="40" y="4" width="1120" height="46" rx="12" fill="url(#trackGrad)"/>
+
+  <g clip-path="url(#typeClip)">
+    <rect class="beam" x="0" y="4" width="160" height="46" fill="#F4B042" opacity="0.1"/>
+  </g>
+
+  <g font-family="'Consolas', 'Fira Code', 'Segoe UI', monospace" font-size="16.5" font-weight="700" text-anchor="middle">
+    <text class="line-1" x="600" y="33" fill="#FDE68A">Geo-Pinned Citizen Grievance Redressal Across Tamil Nadu  <tspan class="cursor" fill="#22C55E">▍</tspan></text>
+    <text class="line-2" x="600" y="33" fill="#BAE6FD">Spring Boot 3.3.5 • React 18 • Leaflet • MySQL • Docker  <tspan class="cursor" fill="#F4B042">▍</tspan></text>
+    <text class="line-3" x="600" y="33" fill="#BBF7D0">Smart Auto-Routing • Live Analytics • Secure Admin Desk  <tspan class="cursor" fill="#FB7185">▍</tspan></text>
+  </g>
+</svg>

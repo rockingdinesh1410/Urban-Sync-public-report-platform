@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="img" aria-label="Animated Neon Gradient Divider">
+  <defs>
+    <linearGradient id="divBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#801818" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#D4881A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#165B33" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="divBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4B042" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#F4B042" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#22C55E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lineClip">
+      <rect x="0" y="7" width="1200" height="4" rx="2"/>
+    </clipPath>
+    <style>
+      .race {
+        animation: laserRace 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @keyframes laserRace {
+        0% { transform: translateX(-340px); }
+        100% { transform: translateX(1240px); }
+      }
+      .centerDiamond {
+        transform-origin: 600px 9px;
+        animation: diamondPulse 2.2s ease-in-out infinite;
+      }
+      @keyframes diamondPulse {
+        0%, 100% { transform: scale(1) rotate(45deg); opacity: 0.85; }
+        50% { transform: scale(1.35) rotate(45deg); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="7" width="1200" height="4" rx="2" fill="url(#divBg)"/>
+  <g clip-path="url(#lineClip)">
+    <rect class="race" x="0" y="5" width="320" height="8" fill="url(#divBeam)"/>
+  </g>
+  <rect class="centerDiamond" x="595" y="4" width="10" height="10" fill="#F4B042" stroke="#FFFBEB" stroke-width="1"/>
+</svg>

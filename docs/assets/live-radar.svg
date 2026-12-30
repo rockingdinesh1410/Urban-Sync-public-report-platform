@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Animated Civic Command Radar HUD">
+  <defs>
+    <linearGradient id="hudBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#1A0E12"/>
+      <stop offset="100%" stop-color="#0B2218"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="barGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4881A"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="barGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#165B33"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="barMaroon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#801818"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <style>
+      .radar-arm {
+        transform-origin: 185px 130px;
+        animation: spin 4.6s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .ping {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pingWave 2.4s ease-out infinite;
+      }
+      .ping2 { animation-delay: 0.8s; }
+      .ping3 { animation-delay: 1.5s; }
+      .ping4 { animation-delay: 2.0s; }
+      @keyframes pingWave {
+        0% { transform: scale(1); opacity: 0.9; }
+        100% { transform: scale(3.4); opacity: 0; }
+      }
+      .flow-dash {
+        stroke-dasharray: 8 8;
+        animation: dashMove 1.8s linear infinite;
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      .bar-anim-1 { animation: barGrow1 3.6s ease-in-out infinite alternate; }
+      .bar-anim-2 { animation: barGrow2 3.6s ease-in-out infinite alternate; }
+      .bar-anim-3 { animation: barGrow3 3.6s ease-in-out infinite alternate; }
+      .bar-anim-4 { animation: barGrow4 3.6s ease-in-out infinite alternate; }
+      @keyframes barGrow1 { from { width: 170px; } to { width: 228px; } }
+      @keyframes barGrow2 { from { width: 140px; } to { width: 196px; } }
+      @keyframes barGrow3 { from { width: 120px; } to { width: 172px; } }
+      @keyframes barGrow4 { from { width: 195px; } to { width: 245px; } }
+    </style>
+    <clipPath id="hudClip">
+      <rect width="1200" height="260" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hudClip)">
+    <rect width="1200" height="260" fill="url(#hudBg)"/>
+
+    <!-- Radar Panel (Left) -->
+    <g>
+      <circle cx="185" cy="130" r="96" fill="#041A12" fill-opacity="0.7" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="185" cy="130" r="66" fill="none" stroke="#22C55E" stroke-opacity="0.28" stroke-dasharray="4 4"/>
+      <circle cx="185" cy="130" r="36" fill="none" stroke="#22C55E" stroke-opacity="0.28"/>
+      <line x1="89" y1="130" x2="281" y2="130" stroke="#22C55E" stroke-opacity="0.2"/>
+      <line x1="185" y1="34" x2="185" y2="226" stroke="#22C55E" stroke-opacity="0.2"/>
+
+      <!-- Radar Sweep Sector -->
+      <g class="radar-arm">
+        <path d="M185,130 L185,34 A96,96 0 0,1 268,82 Z" fill="url(#sweepGrad)"/>
+        <line x1="185" y1="130" x2="185" y2="34" stroke="#4ADE80" stroke-width="2"/>
+      </g>
+
+      <!-- District Beacons inside Radar -->
+      <circle class="ping" cx="222" cy="84" r="5" fill="#F4B042"/>
+      <circle cx="222" cy="84" r="4.5" fill="#FDE68A"/>
+
+      <circle class="ping ping2" cx="144" cy="148" r="5" fill="#38BDF8"/>
+      <circle cx="144" cy="148" r="4.5" fill="#BAE6FD"/>
+
+      <circle class="ping ping3" cx="176" cy="178" r="5" fill="#FB7185"/>
+      <circle cx="176" cy="178" r="4.5" fill="#FECDD3"/>
+
+      <circle class="ping ping4" cx="204" cy="142" r="5" fill="#4ADE80"/>
+      <circle cx="204" cy="142" r="4.5" fill="#BBF7D0"/>
+
+      <text x="185" y="246" text-anchor="middle" fill="#86EFAC" font-family="'Consolas', monospace" font-size="11" font-weight="700" letter-spacing="1.8">TN GEO-RADAR • 20s SYNC</text>
+    </g>
+
+    <!-- Connector Energy Lines (Center) -->
+    <g fill="none" stroke-width="2">
+      <path class="flow-dash" d="M286,84 C360,84 370,66 445,66" stroke="#F4B042"/>
+      <path class="flow-dash" d="M286,115 C360,115 370,110 445,110" stroke="#38BDF8"/>
+      <path class="flow-dash" d="M286,145 C360,145 370,154 445,154" stroke="#FB7185"/>
+      <path class="flow-dash" d="M286,176 C360,176 370,198 445,198" stroke="#4ADE80"/>
+    </g>
+
+    <!-- Active District Dispatch Nodes -->
+    <g font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700">
+      <g transform="translate(445, 48)">
+        <rect width="260" height="36" rx="8" fill="#1E293B" fill-opacity="0.88" stroke="#F4B042" stroke-opacity="0.55"/>
+        <circle cx="18" cy="18" r="5" fill="#F4B042"/>
+        <text x="34" y="22" fill="#FEF3C7">Chennai • GCC_CORPORATION</text>
+      </g>
+      <g transform="translate(445, 92)">
+        <rect width="260" height="36" rx="8" fill="#1E293B" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.55"/>
+        <circle cx="18" cy="18" r="5" fill="#38BDF8"/>
+        <text x="34" y="22" fill="#E0F2FE">Coimbatore • CMWSSB_WATER</text>
+      </g>
+      <g transform="translate(445, 136)">
+        <rect width="260" height="36" rx="8" fill="#1E293B" fill-opacity="0.88" stroke="#FB7185" stroke-opacity="0.55"/>
+        <circle cx="18" cy="18" r="5" fill="#FB7185"/>
+        <text x="34" y="22" fill="#FFE4E6">Madurai • TANGEDCO_POWER</text>
+      </g>
+      <g transform="translate(445, 180)">
+        <rect width="260" height="36" rx="8" fill="#1E293B" fill-opacity="0.88" stroke="#4ADE80" stroke-opacity="0.55"/>
+        <circle cx="18" cy="18" r="5" fill="#4ADE80"/>
+        <text x="34" y="22" fill="#DCFCE7">Tiruchirappalli • SOLID_WASTE</text>
+      </g>
+    </g>
+
+    <!-- Live Analytics HUD Panel (Right) -->
+    <g transform="translate(765, 32)">
+      <rect width="390" height="196" rx="12" fill="#0F172A" fill-opacity="0.88" stroke="#F4B042" stroke-opacity="0.4" stroke-width="1.2"/>
+      <text x="22" y="30" fill="#FDE68A" font-family="'Consolas', monospace" font-size="12.5" font-weight="700" letter-spacing="1.6">STATEWIDE TELEMETRY STREAM</text>
+      <line x1="22" y1="42" x2="368" y2="42" stroke="#F4B042" stroke-opacity="0.25"/>
+
+      <g font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">
+        <text x="22" y="68">Potholes &amp; Roads</text>
+        <rect x="22" y="75" width="330" height="10" rx="5" fill="#1E293B"/>
+        <rect class="bar-anim-1" x="22" y="75" width="210" height="10" rx="5" fill="url(#barGold)"/>
+
+        <text x="22" y="106">Water Leaks &amp; Drainage</text>
+        <rect x="22" y="113" width="330" height="10" rx="5" fill="#1E293B"/>
+        <rect class="bar-anim-2" x="22" y="113" width="180" height="10" rx="5" fill="#38BDF8"/>
+
+        <text x="22" y="144">Streetlights &amp; Power</text>
+        <rect x="22" y="151" width="330" height="10" rx="5" fill="#1E293B"/>
+        <rect class="bar-anim-3" x="22" y="151" width="150" height="10" rx="5" fill="url(#barMaroon)"/>
+
+        <text x="22" y="178">Resolved &amp; Verified SLA</text>
+        <rect x="22" y="183" width="330" height="7" rx="3.5" fill="#1E293B"/>
+        <rect class="bar-anim-4" x="22" y="183" width="225" height="7" rx="3.5" fill="url(#barGreen)"/>
+      </g>
+    </g>
+
+    <rect x="1" y="1" width="1198" height="258" rx="15" fill="none" stroke="#F4B042" stroke-opacity="0.3" stroke-width="1.2"/>
+  </g>
+</svg>
